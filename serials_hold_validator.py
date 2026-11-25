@@ -15,7 +15,7 @@ def serials_hold_validator(hlv):
     plus_mark = 0
     rtncd = 0
     checked_vol_all = ""
-    checkd_split_vols = []
+    checked_split_vols = []
     if hlv == '*':
         checked_vol_all = '*'
     else:
@@ -26,8 +26,8 @@ def serials_hold_validator(hlv):
             rtncd_split_vol, checked_split_vol = check_vol(split_vol)
             if rtncd_split_vol == 1:
                 rtncd = 1
-            checkd_split_vols.append(checked_split_vol)
-        checked_vol_all = ';'.join(checkd_split_vols)
+            checked_split_vols.append(checked_split_vol)
+        checked_vol_all = ';'.join(checked_split_vols)
         if plus_mark:
             checked_vol_all = checked_vol_all + '+'
     return (rtncd, checked_vol_all)
