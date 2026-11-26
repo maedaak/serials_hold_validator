@@ -32,6 +32,14 @@ def serials_hold_validator(hlv):
             checked_vol_all = checked_vol_all + '+'
     return (rtncd, checked_vol_all)
 
+def check_order(part_of_vol):
+    checked_number = []
+    for i, part_of_vol in enumerate(part_of_vols):
+        if i > 0:
+            if part_of_vols[i-1] > part_of_vol:
+                work = START_TAG + part_of_vol + END_TAG
+                checked_number.append(work)
+    return ','.join(checked_number)
 
 def check_vol(vol):
     rtncd = 0
@@ -44,7 +52,7 @@ def check_vol(vol):
 
     for i, part_of_vol in enumerate(part_of_vols):
         number = ""
-        # 4(4,3,5) のような形式に対応させる
+        # 4(4,7,9) のような形式に対応させる
         # 4(4
         if (re.match(r"^\d+\(", part_of_vol)) and not (part_of_vol.endswith(')')):
             if i != part_of_vols_size:
@@ -52,12 +60,13 @@ def check_vol(vol):
                 switch = 1
                 continue
         if switch == 1:
-            # 5)
+            # 9)
             if (not re.match(r"^\d+\(", part_of_vol)) and part_of_vol.endswith(')'):
                 part_of_vol = token + part_of_vol
                 switch = 0
                 token = ""
-            # 3
+                part_of_vol =check_order(part_of_vol[1:-1])
+            # 7
             elif i == part_of_vols_size:
                 part_of_vol = token + part_of_vol
             else:
