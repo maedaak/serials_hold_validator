@@ -35,7 +35,7 @@ def serials_hold_validator(hlv):
 def check_order(part_of_vol):
     bad_position_start = []
     bad_position_end = []
-    # \d+-\d+ のパターンを操作
+    # \d+-\d+ のパターンを捜査
     for match in re.finditer(r"(\d+)-(\d+)", part_of_vol):
         left = int(match.group(1))
         right = int(match.group(2))
@@ -45,7 +45,7 @@ def check_order(part_of_vol):
     for start, end in zip(reversed(bad_position_start), reversed(bad_position_end)):
         part_of_vol = part_of_vol[:start] + START_TAG + part_of_vol[start:end] + END_TAG + part_of_vol[end:]
 
-    # \d+,\d+ のパターンを操作
+    # \d+,\d+ のパターンを捜査
     for match in re.finditer(r"(\d+),(\d+)", part_of_vol):
         left = int(match.group(1))
         right = int(match.group(2))
