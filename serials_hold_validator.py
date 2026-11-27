@@ -32,30 +32,40 @@ def serials_hold_validator(hlv):
             checked_vol_all = checked_vol_all + '+'
     return (rtncd, checked_vol_all)
 
-def check_order(part_of_vol):
-    bad_position_start = []
-    bad_position_end = []
+def check_order(hlv):
+    bad_positions = []
     # \d+-\d+ のパターンを捜査
-    for match in re.finditer(r"(\d+)-(\d+)", part_of_vol):
+    for match in re.finditer(r"(\d+)-(\d+)", hlv):
         left = int(match.group(1))
         right = int(match.group(2))
         if right <= left:
-            bad_position_start.append(match.start())
-            bad_position_end.append(match.end())
-    for start, end in zip(reversed(bad_position_start), reversed(bad_position_end)):
-        part_of_vol = part_of_vol[:start] + START_TAG + part_of_vol[start:end] + END_TAG + part_of_vol[end:]
+            bad_positions.append((match.start(), match.end()))
 
     # \d+,\d+ のパターンを捜査
-    for match in re.finditer(r"(\d+),(\d+)", part_of_vol):
+    for match in re.finditer(r"(\d+),(\d+)", hlv):
         left = int(match.group(1))
         right = int(match.group(2))
         if right < left:
-            bad_position_start.append(match.start())
-            bad_position_end.append(match.end())
-    for start, end in zip(reversed(bad_position_start), reversed(bad_position_end)):
-        part_of_vol = part_of_vol[:start] + START_TAG + part_of_vol[start:end] + END_TAG + part_of_vol[end:]
+            bad_positions.append((match.start(), match.end()))
 
-    return part_of_vol
+    merged_positions = []
+    for start, end in sorted(bad_positions):
+        if merged_positions and start < merged_positions[-1][1]:
+            merged_positions[-1] = (
+                merged_positions[-1][0],
+                max(merged_positions[-1][1], end),
+            )
+        else:
+            merged_positions.append((start, end))
+
+    checked = []
+    previous_end = 0
+    for start, end in merged_positions:
+        checked.append(hlv[previous_end:start])
+        checked.append(START_TAG + hlv[start:end] + END_TAG)
+        previous_end = end
+    checked.append(hlv[previous_end:])
+    return (1 if merged_positions else 0), ''.join(checked)
 
 def check_vol(vol):
     rtncd = 0
@@ -117,7 +127,9 @@ def check_vol(vol):
             work = START_TAG + part_of_vol + END_TAG
             checked_vol.append(work)
     result = ','.join(map(str, checked_vol))
-    result = check_order(result)
+    order_error, result = check_order(result)
+    if order_error:
+        rtncd = 1
     return (rtncd, result)
 
 

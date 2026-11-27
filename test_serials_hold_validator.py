@@ -12,7 +12,7 @@ from serials_hold_validator import serials_hold_validator
             "4.5(4-6),6(1-2-3),8",
             (1, "<Ng>4.5(4-6)</Ng>,6(<Ng>1-2-3</Ng>),8"),
         ),
-        ("66-44,77,90-(aa)", (1, "66-44,77,<Ng>90-(aa)</Ng>")),
+        ("66-44,77,90-(aa)", (1, "<Ng>66-44</Ng>,77,<Ng>90-(aa)</Ng>")),
         ("14(1,2-", (1, "<Ng>14(1,2-</Ng>")),
         ("7),8", (1, "<Ng>7)</Ng>,8")),
         ("88(19).44-55a", (1, "<Ng>88(19).44-55a</Ng>")),
@@ -33,7 +33,10 @@ from serials_hold_validator import serials_hold_validator
         ),
         ("1(14", (1, "<Ng>1(14</Ng>")),
         ("2)1-2)", (1, "<Ng>2)1-2)</Ng>")),
-        ("4-4,6(4,3,5),7-3", (1, " <Ng><Ng</Ng>>4-4</Ng>,<Ng>6(<</Ng>Ng>4,3</Ng>,5),<Ng>7-3</Ng>")),
+        (
+            "4-4,6(4,3,5),7-3",
+            (1, "<Ng>4-4</Ng>,6(<Ng>4,3</Ng>,5),<Ng>7-3</Ng>"),
+        ),
     ],
 )
 def test_serials_hold_validator_matches_readme_examples(holdings, expected):
