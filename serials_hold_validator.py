@@ -33,13 +33,9 @@ def serials_hold_validator(hlv):
     return (rtncd, checked_vol_all)
 
 def check_order(part_of_vol):
-    checked_number = []
-    for i, part_of_vol in enumerate(part_of_vols):
-        if i > 0:
-            if part_of_vols[i-1] > part_of_vol:
-                work = START_TAG + part_of_vol + END_TAG
-                checked_number.append(work)
-    return ','.join(checked_number)
+    # \d+-\d+ のパターンを操作
+    # \d+\,\d+ のパターンを操作
+    # 右側の数値が左側の数値より小さい場合は、<Ng>タグで囲む
 
 def check_vol(vol):
     rtncd = 0
@@ -65,7 +61,6 @@ def check_vol(vol):
                 part_of_vol = token + part_of_vol
                 switch = 0
                 token = ""
-                part_of_vol =check_order(part_of_vol[1:-1])
             # 7
             elif i == part_of_vols_size:
                 part_of_vol = token + part_of_vol
@@ -102,6 +97,7 @@ def check_vol(vol):
             work = START_TAG + part_of_vol + END_TAG
             checked_vol.append(work)
     result = ','.join(map(str, checked_vol))
+    result = check_order(result)
     return (rtncd, result)
 
 
