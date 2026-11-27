@@ -34,8 +34,22 @@ def serials_hold_validator(hlv):
 
 def check_order(part_of_vol):
     # \d+-\d+ のパターンを操作
-    # \d+\,\d+ のパターンを操作
-    # 右側の数値が左側の数値より小さい場合は、<Ng>タグで囲む
+    for match in re.finditer(r"(\d+)-(\d+)", part_of_vol):
+        left = int(match.group(1))
+        right = int(match.group(2))
+        if right <= left:
+            part_of_vol = part_of_vol.replace(match.group(0), START_TAG + match.group(0) + END_TAG)
+            break
+
+    # \d+,\d+ のパターンを操作
+    for match in re.finditer(r"(\d+),(\d+)", part_of_vol):
+        left = int(match.group(1))
+        right = int(match.group(2))
+        if right < left:
+            part_of_vol = part_of_vol.replace(match.group(0), START_TAG + match.group(0) + END_TAG)
+            break
+        
+    return part_of_vol
 
 def check_vol(vol):
     rtncd = 0
