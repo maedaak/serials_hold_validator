@@ -33,22 +33,28 @@ def serials_hold_validator(hlv):
     return (rtncd, checked_vol_all)
 
 def check_order(part_of_vol):
+    bad_position_start = []
+    bad_position_end = []
     # \d+-\d+ のパターンを操作
     for match in re.finditer(r"(\d+)-(\d+)", part_of_vol):
         left = int(match.group(1))
         right = int(match.group(2))
         if right <= left:
-            part_of_vol = part_of_vol.replace(match.group(0), START_TAG + match.group(0) + END_TAG)
-            break
+            bad_position_start.append(match.start())
+            bad_position_end.append(match.end())
+    for start, end in zip(reversed(bad_position_start), reversed(bad_position_end)):
+        part_of_vol = part_of_vol[:start] + START_TAG + part_of_vol[start:end] + END_TAG + part_of_vol[end:]
 
     # \d+,\d+ のパターンを操作
     for match in re.finditer(r"(\d+),(\d+)", part_of_vol):
         left = int(match.group(1))
         right = int(match.group(2))
         if right < left:
-            part_of_vol = part_of_vol.replace(match.group(0), START_TAG + match.group(0) + END_TAG)
-            break
-        
+            bad_position_start.append(match.start())
+            bad_position_end.append(match.end())
+    for start, end in zip(reversed(bad_position_start), reversed(bad_position_end)):
+        part_of_vol = part_of_vol[:start] + START_TAG + part_of_vol[start:end] + END_TAG + part_of_vol[end:]
+
     return part_of_vol
 
 def check_vol(vol):
