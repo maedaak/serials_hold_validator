@@ -48,6 +48,7 @@ def check_order(hlv):
         if right < left:
             bad_positions.append((match.start(), match.end()))
 
+    # 2種類の検査結果が同じ数字を含む場合があるため、重なる範囲をまとめてタグの二重付けを防ぐ。
     merged_positions = []
     for start, end in sorted(bad_positions):
         if merged_positions and start < merged_positions[-1][1]:
@@ -58,6 +59,7 @@ def check_order(hlv):
         else:
             merged_positions.append((start, end))
 
+    # タグ挿入で後続の位置がずれないよう、元の文字列から順に組み立てる。
     checked = []
     previous_end = 0
     for start, end in merged_positions:
