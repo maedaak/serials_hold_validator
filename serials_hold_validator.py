@@ -45,6 +45,13 @@ def check_order(hlv):
     for match in re.finditer(r"(\d+),(\d+)", hlv):
         left = int(match.group(1))
         right = int(match.group(2))
+        if match.start() == 0:
+            if (
+                match.end() < len(hlv)
+                and hlv[match.end()] == "("
+                and (match.end() + 1 == len(hlv) or hlv[match.end() + 1] != ")")
+            ):
+                continue
         # 逆順と、連番をカンマで個別に列挙した場合をエラーにする。
         if right < left or right == left + 1:
             bad_positions.append((match.start(), match.end()))
