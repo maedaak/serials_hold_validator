@@ -38,6 +38,10 @@ from serials_hold_validator import serials_hold_validator
             "4-4,6(4,3,5),7-3",
             (1, "<Ng>4-4</Ng>,6(<Ng>4,3</Ng>,5),<Ng>7-3</Ng>"),
         ),
+        (
+            "10,11,12(3,4-5)",
+            (1, "<Ng>10,11</Ng>,12(<Ng>3,4</Ng>-5)"),
+        ),
     ],
 )
 def test_serials_hold_validator_matches_readme_examples(holdings, expected):
