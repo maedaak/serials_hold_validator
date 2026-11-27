@@ -1,7 +1,7 @@
 """
 serials_hold_validator.py
 
-NACSIS-CATの雑誌所蔵の形式をチェックする
+NACSIS-CATの雑誌所蔵の形式をチェックする ver 1.1
 """
 
 import re
