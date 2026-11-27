@@ -122,8 +122,8 @@ def check_vol(vol):
 
 
 if __name__ == '__main__':
-    # infile = open(sys.argv[1], "r", encoding="utf-8")
-    infile = open("testinput.txt", "r", encoding="utf-8")
+    infile = open(sys.argv[1], "r", encoding="utf-8")
+    # infile = open("testinput.txt", "r", encoding="utf-8")
     for line in infile:
         line = line.rstrip("\n")
         code, checked = serials_hold_validator(line)
