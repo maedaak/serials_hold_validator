@@ -34,18 +34,19 @@ def serials_hold_validator(hlv):
 
 def check_order(hlv):
     bad_positions = []
-    # \d+-\d+ のパターンを捜査
+    # \d+-\d+ のパターンを走査
     for match in re.finditer(r"(\d+)-(\d+)", hlv):
         left = int(match.group(1))
         right = int(match.group(2))
         if right <= left:
             bad_positions.append((match.start(), match.end()))
 
-    # \d+,\d+ のパターンを捜査
+    # \d+,\d+ のパターンを走査
     for match in re.finditer(r"(\d+),(\d+)", hlv):
         left = int(match.group(1))
         right = int(match.group(2))
-        if right < left:
+        # 逆順と、連番をカンマで個別に列挙した場合をエラーにする。
+        if right < left or right == left + 1:
             bad_positions.append((match.start(), match.end()))
 
     # 2種類の検査結果が同じ数字を含む場合があるため、重なる範囲をまとめてタグの二重付けを防ぐ。
